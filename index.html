@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun Ayşin!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="party-bg"></div>
+    
+    <div id="floating-notes-container"></div>
+
+    <div class="flags-container">
+        <ul class="flags">
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+    </div>
+
+    <div id="screen-intro" class="ui-screen active">
+        <div class="intro-content">
+            <h1 class="bounce-title">İyi ki Doğdun Ayşin! 🎂</h1>
+            <p class="party-text">Bugün senin en özel günün... Hazır mısın?</p>
+            <button id="btn-start" class="big-party-btn">SÜRPRİZİ BAŞLAT 🎉</button>
+        </div>
+    </div>
+
+    <div id="screen-cake" class="ui-screen hidden">
+        
+        <div class="top-msg">
+            <h2 class="instruction-text">✨ Hadi Bir Dilek Tut! ✨</h2>
+        </div>
+
+        <div class="bottom-controls">
+            <button id="btn-fake-blow" class="action-btn">Mumları Üfle 🕯️</button>
+            <button id="btn-real-blow" class="action-btn hidden">Şimdi Güçlüce Üfle! 🌬️</button>
+        </div>
+
+        <div id="wish-modal" class="modal hidden">
+            <div class="modal-card">
+                <h2>Bekle Bakalım! ✋</h2>
+                <p>Ayşin Hanım, dilek tutmadan mumlar sönmez!</p>
+                <div class="wish-icon">🌠</div>
+                <input type="text" class="wish-input" placeholder="İçinden geçen en güzel şeyi dile...">
+                <p class="small-text">(Gözlerini kapat ve odaklan...)</p>
+                <button id="btn-send-wish" class="party-btn">Dileğimi Tuttum, Evrene Yolla! 🚀</button>
+            </div>
+        </div>
+
+        <div id="sending-msg" class="center-msg hidden">
+            Dileğin VIP Kargo ile Evrene Gidiyor... 🌌
+        </div>
+    </div>
+
+    <div id="screen-gift" class="ui-screen hidden">
+        <div class="gift-content">
+             <h1 id="gift-title" class="bounce-title">Sana Özel Bir Şey... 🎁</h1>
+             <p class="party-text">Kutuyu açmak için üzerine dokun</p>
+        </div>
+    </div>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            🎉 İYİ Kİ DOĞDUN AYŞİN! 🎂 SENİNLE GÜLMEK BİR BAŞKA! ✨ EN GÜZEL ANILARIMIN ORTAĞI 🎈 DÜNYANIN EN İÇTEN GÜLÜŞÜ SENDE! 🍰 İYİ Kİ HAYATIMDASIN! 🍀 SENİN YERİN BENDE ÇOK AYRI... ❤️ MUTLU YILLAR! 🎁
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script src="main.js"></script>
+</body>
+</html>

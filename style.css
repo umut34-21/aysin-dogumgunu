@@ -1,0 +1,179 @@
+/* --- GENEL AYARLAR --- */
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* --- ARKA PLAN (Renkli ve Canlı) --- */
+#party-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, #ffdde1, #ee9ca7, #2c3e50);
+    z-index: -5;
+}
+
+/* --- SALLANAN BAYRAKLAR (Süsleme) --- */
+.flags-container {
+    position: absolute; top: 0; left: 0; width: 100%;
+    z-index: 0;
+}
+.flags {
+    padding: 0; margin: 0; list-style: none;
+    display: flex; justify-content: space-between;
+    width: 100%; padding-top: 10px;
+}
+.flags li {
+    width: 0; height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-top: 70px solid;
+    animation: swing 2s ease-in-out infinite alternate;
+    transform-origin: top center;
+    position: relative;
+}
+.flags li::before { /* İp */
+    content: ''; position: absolute; top: -75px; left: -35px;
+    width: 70px; height: 5px; background: #fff;
+}
+/* Bayrak Renkleri */
+.flags li:nth-child(odd) { border-top-color: #ff6b6b; animation-delay: 0.2s; }
+.flags li:nth-child(even) { border-top-color: #feca57; animation-delay: 0.5s; }
+.flags li:nth-child(3n) { border-top-color: #48dbfb; }
+
+@keyframes swing {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+
+/* --- KAYAN YAZI BANDI (MARQUEE) --- */
+.marquee-container {
+    position: fixed; bottom: 0; left: 0; width: 100%;
+    background: #ff6b6b; color: white;
+    padding: 10px 0; overflow: hidden; white-space: nowrap;
+    border-top: 4px solid white; z-index: 50;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+}
+.marquee-content {
+    display: inline-block;
+    font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: bold;
+    padding-left: 100%;
+    animation: marquee 25s linear infinite;
+}
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* --- YÜZEN NOTLAR (FLOATING NOTES) --- */
+#floating-notes-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: hidden;
+}
+.note {
+    position: absolute; background: white;
+    padding: 15px 20px; border-radius: 10px 10px 0 10px;
+    font-family: 'Patrick Hand', cursive; font-size: 1.2rem; color: #555;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    transform: rotate(-5deg); max-width: 200px; text-align: center;
+    border: 3px solid;
+}
+.note.c1 { border-color: #ff9ff3; color: #ff9ff3; }
+.note.c2 { border-color: #feca57; color: #ff9f43; }
+.note.c3 { border-color: #54a0ff; color: #2e86de; }
+
+/* --- UI YERLEŞİMİ --- */
+.ui-screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 20px; box-sizing: border-box;
+    z-index: 10; padding-bottom: 80px; /* Marquee için boşluk */
+}
+
+/* Gizleme Sınıfı (GSAP ile uyumlu) */
+.hidden { visibility: hidden; opacity: 0; }
+
+.intro-content, .gift-content, .top-msg {
+    text-align: center; pointer-events: auto; margin-top: 8%;
+}
+.bottom-controls {
+    text-align: center; pointer-events: auto; margin-bottom: 5%; width: 100%;
+}
+
+/* Yazılar */
+.bounce-title {
+    font-size: 4rem; color: white;
+    text-shadow: 4px 4px 0px #ff6b6b, 0 0 25px rgba(255,255,255,0.8);
+    margin: 0; animation: pop 1.5s infinite alternate;
+}
+.party-text {
+    font-family: 'Patrick Hand', cursive; font-size: 2rem; color: #fff;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+.instruction-text {
+    font-size: 2.5rem; color: white;
+    text-shadow: 0 0 10px #ff9a9e;
+    background: rgba(0,0,0,0.2);
+    display: inline-block; padding: 10px 30px; border-radius: 50px;
+}
+
+@keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* Butonlar */
+.big-party-btn {
+    padding: 20px 60px; font-size: 1.8rem;
+    background: #fff; color: #ff6b6b;
+    border: none; border-radius: 60px;
+    font-family: 'Fredoka', sans-serif; cursor: pointer;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    transition: transform 0.2s; animation: pulseBtn 2s infinite;
+}
+.big-party-btn:hover { transform: scale(1.1) rotate(-2deg); }
+
+.action-btn {
+    padding: 15px 40px; font-size: 1.5rem;
+    background: linear-gradient(45deg, #ff9ff3, #feca57);
+    color: white; border: 4px solid white; border-radius: 50px;
+    cursor: pointer; font-family: 'Fredoka', sans-serif;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+@keyframes pulseBtn {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- MODAL --- */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 100; backdrop-filter: blur(5px);
+    pointer-events: auto;
+}
+.modal-card {
+    background: white; padding: 30px; border-radius: 30px;
+    text-align: center; max-width: 400px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 5px solid #ff9a9e;
+}
+.wish-input {
+    width: 80%; padding: 15px; border: 2px solid #eee; border-radius: 15px;
+    font-family: 'Patrick Hand', cursive; font-size: 1.2rem;
+    margin: 15px 0; outline: none;
+}
+.party-btn {
+    padding: 10px 25px; background: #ff6b6b; color: white;
+    border: none; border-radius: 30px; cursor: pointer; font-size: 1.1rem;
+}
+.center-msg {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem; color: white; font-weight: bold;
+    text-shadow: 0 0 20px rgba(255,255,255,1);
+    width: 100%; text-align: center;
+}
